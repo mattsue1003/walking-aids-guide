@@ -16,7 +16,8 @@ const HOOK=(ch,q,sub,art,note)=>SLIDES.push({c:CH[ch].c,cls:'hook',menu:CH[ch].n
   html:`<div class="l"><div class="no">${CH[ch].n}</div><h2>${q}</h2><div class="sub">${sub}</div></div><div class="r">${art}</div>`});
 const card=(inner,cls='',st='')=>`<div class="card ${cls}" style="${st}">${inner}</div>`;
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-const yt=(id,t,ch,s)=>`<div class="ytw"><div class="yt" data-id="${id}" data-t="${t}" data-ch="${ch}" ${s?`data-s="${s}"`:''}></div><a href="https://youtu.be/${id}" target="_blank" rel="noopener">在 YouTube 開啟：youtu.be/${id}</a></div>`;
+const im=(n,st='')=>`<div class="ph" style="${st}"><img src="img/${n}.jpg" alt=""></div>`;
+const duo=(n,l,r,lc='t',rc='r')=>`<span class="tag ${lc} pl">${l}</span><span class="tag ${rc} pr">${r}</span>${im(n)}`;
 const pic=(s,st='')=>`<div class="pic" style="${st}">${s}</div>`;
 const steps=a=>'<div class="steps">'+a.map((x,i)=>`<div class="step"><div class="n">${i+1}</div><div>${x}</div></div>`).join('')+'</div>';
 const doi=(t,d)=>`<a href="https://doi.org/${d}" target="_blank" rel="noopener">${t}</a>`;
@@ -125,63 +126,72 @@ S(1,'再看「兩手扶」的<em>架與車四種</em>',
  ].map(([n,a,s,m,l])=>card(`<div style="flex:0 0 230px;min-height:0">${a}</div><h3>${n}</h3><div class="small">支撐 ${dots(s,'var(--c)')}<br>速度 ${dots(m,'var(--teal)')}</div>${ul(l)}`,'','padding:18px 22px')).join('')}</div>`,
  '這四種都要兩隻手。助行器最穩但最慢；加了前輪就不用抬；四輪助步車最快但會滾動；助步車輪椅是新型的二合一。後面每一種都會細講。',
  {src:'長照輔具給付：EB03 助行器 800 元、EB04 帶輪型助步車（助行椅）3,000 元（可租賃）。實際品項依輔具評估與最新公告。'});
+S(1,'材質：<em>不鏽鋼</em>和<em>鋁製</em>差在哪',
+ `${card(`<span class="tag pl">不鏽鋼</span><span class="tag o pr">鋁合金</span>${im('a27')}`,'pc nofit','flex:0 0 400px')}
+ <div class="col"><div class="g g2" style="flex:1.5">
+ ${card(`<h3>不鏽鋼</h3>${ul(['<b>比較重</b>：鋼的密度約是鋁的三倍','<b>硬、耐撞</b>，不容易變形','適合力氣夠、常在戶外用的人'])}`,'','')}
+ ${card(`<h3>鋁製（鋁合金）</h3>${ul(['<b>輕</b>，伸縮、折疊款多半是鋁製','比較軟，<b>撞到容易凹</b>','適合手沒力、肩膀痛的人'])}`,'','--c:var(--ochre)')}</div>
+ ${card('<p><b>拿得動最重要。</b>拐杖每一步都要提起來，太重反而走得累、提不高。助行器、助步車因為要抬、要推，幾乎都是鋁合金。</p>','tint','flex:.7')}</div>`,
+ '長照補助把單支拐杖分成不鏽鋼和鋁製兩種。不鏽鋼比較重、比較耐用，補助 1,000 元、要用滿五年；鋁製比較輕，補助 500 元、三年。沒有哪一種比較好，看長輩的力氣。手沒力、肩膀會痛的，選輕的。不管哪一種，都要看耐重標示、彈扣有沒有卡緊。',
+ {src:'長照給付：EB01 不鏽鋼單支拐杖 1,000 元（最低使用年限 5 年）、EB02 鋁製單支拐杖 500 元（3 年），以最新公告為準。兩種都要看耐重標示。'});
+
 
 S(1,'高度怎麼量？<em>三步驟</em>',
- `<div class="card" style="flex:0 0 520px;padding:16px">${figHeight()}</div>
+ `${card(duo('a01','① 垂手','② 握住','',''),'pc nofit','flex:0 0 480px')}
  <div class="col">${card(steps(['穿<b>平常走路的鞋</b>，站直，手自然垂在身體旁邊','握把對齊<b>手腕橫紋</b>（大約是大腿骨最凸的地方，股骨大轉子）','握住後手肘<b>微彎 20–30 度</b>，肩膀不聳起']),'','flex:1.5')}
  <div class="g g2" style="flex:1">${card('<h3>太高</h3><p>聳肩、手腕折，撐不到力</p>','no')}${card('<h3>太低</h3><p>彎腰駝背，重心往前掉</p>','no')}</div></div>`,
  '拐杖、四腳拐、助行器、助步車的握把高度原則都一樣：手腕橫紋。前臂拐另外要看臂環，臂環上緣在手肘下方大約兩到三指寬。很多長輩的拐杖是別人給的，高度從來沒調過。',
  {src:'來源：Bradley SM, Hernandez CR. Geriatric assistive devices. Am Fam Physician 2011;84(4):405-11.（PubMed PMID 21842786）｜前臂拐：臂環上緣在手肘下方約 2.5–4 公分'});
 
 S(1,'拐杖拿哪一手？<em>拿在好腳那一邊</em>',
- `<div class="card" style="flex:0 0 440px;padding:12px">${figCaneGait()}</div>
+ `${card(im('a02'),'pc nofit','flex:0 0 500px')}
  <div class="col">${card(steps(['<b>拐杖</b>先往前一小步','<b>不好的腳</b>跟上，踩到拐杖旁邊','<b>好腳</b>再跨過去']),'','flex:1.4')}
  ${card('<p>熟練之後，<b>拐杖和不好的腳一起出去</b>，就像平常走路「左手配右腳」。</p><p class="small">拿在同一邊反而會讓身體歪向不好的腳，是最常見的錯誤。</p>','tint','flex:1')}</div>`,
- '口訣：拐杖拿好腳那一手。因為人走路本來就是左手配右腳，拐杖跟著不好的腳一起出去，才分擔得到重量。單拐、四腳拐、單支前臂拐都一樣。');
+ '口訣：拐杖拿好腳那一手。圖上阿公左膝戴護膝，所以拐杖在右手。因為人走路本來就是左手配右腳，拐杖跟著不好的腳一起出去，才分擔得到重量。研究量過，拿在對側手，不好那一邊髖關節的負擔大約少四分之一。單拐、四腳拐、單支前臂拐都一樣。',
+ {src:'PubMed：拐杖拿在對側手，患側髖關節外展力矩減少 26%（'+doi('Ajemian 等, Arch Phys Med Rehabil 2004','10.1016/j.apmr.2004.04.037')+'）'});
 
-S(1,'助行器怎麼走？',
- `<div class="g g2">
- ${card(`<h3>一般助行器：抬、放、走</h3><div class="row"><div style="flex:0 0 250px">${figWalkerGait()}</div><div class="stack">${ul(['抬起往前放<b>一個腳掌的距離</b>，四腳著地','<b>不好的腳</b>先跨進去','<b>好腳</b>跟上，人站在框的中間'])}</div></div>`,'','')}
- ${card(`<h3>輪式助行器：推著走</h3><div class="row"><div style="flex:0 0 220px">${A.walker({wheels:1})}</div><div class="stack">${ul(['不用抬，<b>連續往前推</b>','身體保持在<b>兩個後腳之間</b>','不要推太遠，變成彎腰追著助行器'])}</div></div>`,'ok','')}</div>`,
- '共同的錯誤是推太遠：助行器在前面，人在後面彎腰追，這樣反而容易往前跌。研究發現大約一半的使用者站得離助行器太遠。',
- {src:'約 50% 使用者沒有走在助行器後腳之間：'+doi('Golembiewski 等, Assist Technol 2021','10.1080/10400435.2019.1637380')+'（PubMed）'});
+S(1,'助行器怎麼走？<em>人要站在框裡</em>',
+ `${card(duo('a03','正確：站在框裡','錯誤：推太遠'),'pc nofit','flex:0 0 720px')}
+ <div class="col">
+ ${card(`<h3>一般助行器：抬、放、走</h3>${ul(['抬起往前放<b>一個腳掌的距離</b>，四腳著地','<b>不好的腳</b>先跨進去，<b>好腳</b>跟上'])}`,'','')}
+ ${card(`<h3>輪式助行器：推著走</h3>${ul(['不用抬，<b>連續往前推</b>','身體保持在<b>兩個後腳之間</b>'])}`,'ok','')}</div>`,
+ '共同的錯誤是推太遠：助行器在前面，人在後面彎腰追，這樣反而容易往前跌。研究發現大約一半的使用者站得離助行器太遠。美國的急診資料也顯示，長輩和輔具有關的跌倒受傷，將近九成和助行器有關。',
+ {src:'PubMed：約 50% 使用者沒有走在助行器後腳之間（'+doi('Golembiewski 2021','10.1080/10400435.2019.1637380')+'）｜美國每年約 4.7 萬名長者因助行器或拐杖相關跌倒送急診，87% 與助行器有關（'+doi('Stevens 2009','10.1111/j.1532-5415.2009.02365.x')+'）'});
 
 S(1,'四腳拐的<em>底面積</em>：大爪、小爪差在哪',
- `<div class="g g2">
- ${card(`<div class="row"><div style="flex:0 0 220px">${svg(ground()+A.quadG(false))}</div><div class="stack"><h3>小底座（小爪）</h3>${ul(['輕、好轉彎，<b>放得上樓梯階面</b>','適合室內、已經走得不錯的人','穩定度比大底座少一點'])}</div></div>`,'','')}
- ${card(`<div class="row"><div style="flex:0 0 220px">${svg(ground()+A.quadG(true))}</div><div class="stack"><h3>大底座（大爪）</h3>${ul(['底面積大，<b>最穩</b>','剛開始練走、平衡差的人','重、佔空間，<b>樓梯階面常放不下</b>'])}</div></div>`,'','')}</div>
- `,'底面積越大越穩，但是越重。重點提醒：四隻腳要同時著地才能撐，很多人走太快只有兩隻腳著地，那就跟單拐一樣，甚至更晃。',
+ `${card(`<span class="tag pl">小底座</span><span class="tag pr">大底座</span>${im('a17')}`,'pc nofit','flex:0 0 640px')}
+ <div class="col">
+ ${card(`<h3>小底座（小爪）</h3>${ul(['輕、好轉彎，<b>放得上樓梯階面</b>','適合室內、已經走得不錯的人'])}`,'','')}
+ ${card(`<h3>大底座（大爪）</h3>${ul(['底面積大，<b>最穩</b>；適合剛開始練走、平衡差的人','重、佔空間，<b>樓梯階面常放不下</b>'])}`,'','')}</div>`,
+ '底面積越大越穩，但是越重。重點提醒：四隻腳要同時著地才能撐，很多人走太快只有兩隻腳著地，那就跟單拐一樣，甚至更晃。',
  {src:'提醒：四隻腳「同時著地」才能承重。走太快只有兩腳點地，穩定度反而比單拐差。'});
 
 S(1,'四腳拐底座，<em>凸的那邊朝外</em>還是朝內？',
- `<div class="g g2">
- ${card(`<span class="tag t">正確：朝外</span><div class="pic" style="min-height:400px">${figQuadTop(true)}</div><p>平的一側貼近身體，走路<b>不會踢到</b>，往外側撐得也比較多。</p>`,'ok','')}
- ${card(`<span class="tag r">錯誤：朝內</span><div class="pic" style="min-height:400px">${figQuadTop(false)}</div><p>凸出的腳擋在自己的步道上，<b>一跨步就絆到</b>。</p>`,'no','')}</div>`,
+ `${card(duo('a18','正確：凸的朝外','錯誤：凸的朝內','t','r'),'pc nofit','flex:0 0 820px')}
+ <div class="col">${card('<h3>凸的朝外</h3><p>平的一側貼近身體，走路<b>不會踢到</b>，往外側撐得也比較多。</p>','ok')}${card('<h3>凸的朝內</h3><p>凸出的腳擋在自己的步道上，<b>一跨步就絆到</b>。</p>','no')}</div>`,
  '四腳拐的底座通常一邊平、一邊凸（有的像 C 字）。平的一邊靠身體，凸的一邊朝外。換手拿的時候，底座要轉 180 度或調整握把方向，很多人換手之後就裝反了。',
  {src:'換手拿時，底座或握把要跟著轉向（多數四腳拐可按壓彈扣旋轉 180 度）。'});
 
-S(1,'四腳拐<em>上下樓梯</em>',
- `<div class="col" style="flex:1.25"><div class="g g2">${card(figStairs(true),'ok','padding:14px')}${card(figStairs(false),'no','padding:14px')}</div>
- ${card(ul(['口訣：<b>好腳上天堂，壞腳下地獄</b>','用<b>小底座</b>；階面太窄時把底座<b>轉成橫向</b>，四腳都要踩在同一階','有扶手就<b>優先扶扶手</b>，旁邊的人站在下方一階保護']),'tint','flex:0 0 250px;')}</div>
- <div class="col" style="flex:.75">${yt('ZASOC7MIJfk','四腳拐 使用說明','臺中市南區輔具資源中心')}</div>`,
- '上樓好腳先上，下樓拐杖和壞腳先下。大底座的四腳拐常常放不上階面，硬放只有兩腳著地很危險。右邊是臺中市南區輔具資源中心的示範影片。');
+S(1,'上下樓梯：<em>關鍵是扶手</em>',
+ `${card(im('a05'),'pc nofit','flex:0 0 600px')}
+ <div class="col tight">
+ ${card('<h3>扶手比輔具可靠</h3><p>扶手固定在牆上不會滑。<b>一手扶手、一手拐杖</b>，一次走一階。</p>','ok','flex:1')}
+ ${card(ul(['上樓：<b>好腳先上</b>，壞腳和拐杖跟上','下樓：<b>拐杖和壞腳先下</b>，好腳最後','陪的人站在<b>下方一階</b>保護']),'','flex:1.15')}
+ ${card('<h3>下樓最危險</h3><p>拿著輔具下樓還是不那麼安全。<b>沒扶手、沒人陪，就不要走</b>。</p>','no','flex:1')}</div>`,
+ '這一頁的重點不是口訣，是扶手。拐杖只是一個點，扶手才是固定在牆上的支撐。研究發現長輩只要輕輕扶著扶手，下樓時的平衡控制就比較好。老實說，拿著輔具下樓還是有風險，家裡樓梯沒有扶手的請先裝，長照的居家無障礙改善可以補助；真的走不了，可以問爬梯機或是把生活搬到一樓。口訣是好腳上天堂、壞腳下地獄。',
+ {src:'助行器與助步車不能上下樓梯。PubMed：輕扶扶手可改善長者上下樓的平衡控制（'+doi('Reeves 2008 Gait Posture','10.1016/j.gaitpost.2008.01.014')+'）；部分下樓不穩的長者自信高、不扶扶手（'+doi('Hamel & Cavanagh 2004 JAGS','10.1111/j.1532-5415.2004.52162.x')+'）'});
 
 S(1,'握把方向：<em>長端朝後、短端朝前</em>',
- `<div class="g g2">
- ${card(`<span class="tag t">正確</span><div class="pic">${figHandle(true)}</div>`,'ok','padding:18px 24px')}
- ${card(`<span class="tag r">拿反了</span><div class="pic">${figHandle(false)}</div>`,'no','padding:18px 24px')}</div>`,
+ `${card(duo('a15','正確：長端朝後','拿反了：長端朝前','t','r'),'pc nofit','flex:0 0 820px')}
+ <div class="col">${card('<h3>長端朝後</h3><p>掌根有握把<b>托住</b>，手腕打直，力量落在拐桿正上方。</p>','ok')}${card('<h3>長端朝前</h3><p>掌根<b>懸空</b>，手腕下折，力量壓在虎口，容易滑手。</p>','no')}</div>`,
  '不管單拐還是四腳拐，握把比較長的那一端朝後，讓手掌根有地方放。鵝頸型（問號型）的拐杖：彎頸朝前、握把開口朝後。拿反的話手腕會往下折，力量壓在虎口，久了手會痛也容易滑掉。',
  {src:'鵝頸型（問號型）握把：彎頸朝前、握把開口朝後，讓手的力量落在拐桿正上方。'});
-
-S(1,'看影片：拐杖高度與拿法',
- `${yt('ZpWt5OaDuvs','您的拐杖拿對了嗎？單拐＆四腳拐','AliceThePT 物理治療師')}${yt('jmwMP1VL-ps','手杖使用法','康健雜誌｜雙和醫院復健醫學部')}`,
- '可以播放其中一段當作輔助說明。左邊講拿哪一手、高度、四腳拐長腳朝外；右邊有上下樓梯示範。');
 
 /* ================= 02 ================= */
 HOOK(2,'前臂拐，<br>是小兒麻痺在用的？','在歐洲，它是最普遍的拐杖。',A.forearm(),'第二章開場。先問觀眾：看到前臂拐你會想到誰？很多人會說小兒麻痺。這一章要翻轉這個印象。');
 
 S(2,'前臂拐的<em>四個優點</em>',
- `<div class="card" style="flex:0 0 360px;padding:14px">${A.forearm()}</div>
+ `${card(im('a11'),'pc nofit','flex:0 0 480px')}
  <div class="g g2 r2">${[
   ['兩個支撐點','手掌握把＋前臂臂環，像多了一段槓桿，<b>比單拐穩</b>'],
   ['手可以放開','臂環掛在前臂上，<b>開門、拿東西、按電梯</b>拐杖不會掉'],
@@ -191,18 +201,19 @@ S(2,'前臂拐的<em>四個優點</em>',
  '前臂拐多了臂環這個支點。最實用的是手可以放開：長輩要開門、拿鑰匙的時候，單拐常常要找地方靠，前臂拐掛在手上就好。');
 
 S(2,'為什麼台灣很少人用？',
- `<div class="g g3">
- ${card(`<span class="tag">歐洲</span><h3>最普遍的拐杖</h3><p>骨折、開刀後短期使用，或長期行動不便，<b>多數都拿前臂拐</b>，街上很常見。</p>`)}
- ${card(`<span class="tag o">美國・台灣</span><h3>短期多用腋下拐</h3><p>前臂拐多半是<b>長期行動不便</b>的人在用，於是被貼上標籤。</p>`,'','--c:var(--ochre)')}
- ${card(`<span class="tag r">台灣的刻板印象</span><h3>「那是小兒麻痺在拿的」</h3><p>小兒麻痺世代長年使用前臂拐，長輩怕被當成<b>「殘障」</b>而不願意拿。</p>`,'no')}</div>`,
+ `${card(im('a19'),'pc nofit','flex:0 0 560px')}
+ <div class="col tight">
+ ${card(`<h3><span class="tag" style="font-size:.6em;vertical-align:.25em;margin-right:.4em">歐洲</span>最普遍的拐杖</h3><p>骨折、開刀後短期使用，或長期行動不便，<b>多數都拿前臂拐</b>，街上很常見。</p>`)}
+ ${card(`<h3><span class="tag o" style="font-size:.6em;vertical-align:.25em;margin-right:.4em">美國・台灣</span>短期多用腋下拐</h3><p>前臂拐多半是<b>長期行動不便</b>的人在用，於是被貼上標籤。</p>`,'','--c:var(--ochre)')}
+ ${card(`<h3><span class="tag r" style="font-size:.6em;vertical-align:.25em;margin-right:.4em">刻板印象</span>「那是小兒麻痺在拿的」</h3><p>小兒麻痺世代長年使用前臂拐，長輩怕被當成<b>「殘障」</b>而不願意拿。</p>`,'no')}</div>`,
  '歐洲把前臂拐當成一般的拐杖，所以沒有標籤。台灣因為小兒麻痺世代的印象，長輩會覺得拿了就是殘障。要誠實說：目前沒有找到研究直接比較各國長輩的接受度，這裡講的是使用習慣與文化上的觀察。',
  {src:'各地區慣用拐杖類型為一般臨床與文獻描述；目前沒有找到直接比較各國衰弱長輩「接受度」的研究，此頁屬使用習慣與文化觀察。'});
 
 S(2,'輔具是工具，<em>不是身分</em>',
  `<div class="col">${card(`<h3>可以考慮前臂拐的人</h3>${ul(['拿單拐<b>還是不夠穩</b>，又不想用四腳拐','<b>手腕或握力不足</b>，單拐撐不住','常需要<b>空出手</b>做事、上下樓梯多'])}`,'ok')}
  ${card(`<h3>使用前要知道</h3>${ul(['需要一定的<b>上肢力量</b>','臂環不要太緊，<b>跌倒時手要抽得出來</b>','高度與走法請治療師調整一次'])}`,'no')}</div>
- <div class="col" style="flex:.8">${yt('Kl5ASdZNVlE','How to Use Forearm Crutches（英文）','Physical Therapy 101')}</div>`,
- '收尾句：輔具是工具，不是身分。選輔具看的是功能，不是看別人怎麼想。右邊影片是英文的前臂拐調整與走法示範，可以只播畫面。');
+ ${card(im('a20'),'pc nofit','flex:0 0 600px')}`,
+ '收尾句：輔具是工具，不是身分。選輔具看的是功能，不是看別人怎麼想。');
 
 /* ================= 03 ================= */
 SLIDES.push({c:CH[3].c,cls:'',menu:CH[3].n+'　'+CH[3].t,note:'第三章用猜題開場。先讓觀眾猜，再點任一選項公布。多數人直覺是沒輪子比較穩，研究的方向其實相反，但要講清楚條件。',
@@ -217,7 +228,7 @@ S(3,'研究怎麼說：問題出在<em>「抬起來」</em>',
  ${card(`<span class="tag">英國 2023</span><p>過門檻、轉彎時抬起助行器會<b>降低穩定度</b>；減少抬起的設計比較穩。</p>`,'','')}
  ${card(`<span class="tag">美國 1992</span><p>無輪助行器比輪式<b>更耗專注力</b>，邊走邊分心更難。</p>`,'','')}
  ${card(`<span class="tag">文獻回顧 1997</span><p>輪式助行器的<b>步態表現通常較好</b>，值得更廣泛使用。</p>`,'','')}
- ${card(`<span class="tag">巴金森 2003</span><p>無輪助行器<b>增加凍結步態</b>，輪式沒有；要用就選輪式。</p>`,'','')}
+ ${card(`<span class="tag">巴金森 2003</span><p>無輪助行器讓<b>凍結步態變多</b>；輪式沒有變多，但也沒有改善。</p>`,'','')}
  ${card(`<span class="tag">巴金森 2013</span><p>四輪助行器的步態<b>變異最小</b>，最接近原本的走路方式。</p>`,'','')}</div>`,
  '抬起來的那一瞬間，只剩兩隻腳撐，長輩最不穩。而且每一步都要想：抬、放、走，很花腦力。輪子讓步伐連續，所以比較穩。',
  {src:'PubMed：'+[doi('Thies 2020 BMC Geriatr','10.1186/s12877-020-1450-2'),doi('Thies 2023 BMC Geriatr','10.1186/s12877-023-04443-7'),doi('Wright & Kemp 1992 Phys Ther','10.1093/ptj/72.4.306'),doi('Bohannon 1997','10.2466/pms.1997.85.3f.1185'),doi('Cubo 2003','10.1016/s1353-8020(03)00060-9'),doi('Kegelmeyer 2013 Gait Posture','10.1016/j.gaitpost.2012.10.027')].join('｜')});
@@ -232,23 +243,19 @@ S(3,'但是，這三種人<em>先不要換輪子</em>',
  {src:'另有研究提醒：助行器太窄會降低穩定度（'+doi('Thies 2020 Gait Posture','10.1016/j.gaitpost.2020.09.017')+'），選寬度合身的款式。'});
 
 S(3,'加一個<em>托盤</em>，助行器就能端東西',
- `<div class="card" style="flex:0 0 430px;padding:14px">${A.walker({wheels:1,tray:1})}</div>
+ `${card(im('a04'),'pc nofit','flex:0 0 580px')}
  <div class="col">${card(ul(['兩手都扶著助行器，<b>水杯、餐盤要怎麼拿？</b>加托盤','<b>搭配輪式助行器</b>：推著走不用抬，湯水不會灑','從廚房到餐桌<b>自己端</b>，就是很好的生活復能']),'ok','flex:1.3')}
- ${card('<p class="small" style="color:var(--ink)">注意：托盤有<b>承重上限</b>，不能用手壓著當支撐；熱湯加蓋、裝七分滿；托盤會擋住往下看的視線，地面要先淨空。</p>','','flex:.7')}</div>
- <div class="col" style="flex:.7">${yt('Wa7136oWqPs','Walker / Rollator Tray（英文）','Stander Mobility')}</div>`,
+ ${card('<p>注意：托盤有<b>承重上限</b>，不能用手壓著當支撐；熱湯加蓋、裝七分滿；托盤會擋住往下看的視線，地面要先淨空。</p>','','flex:.7')}</div>`,
  '職能治療很在意這件事：能走還不夠，要能做事。兩隻手被助行器佔住，東西就拿不了。托盤搭配輪式助行器，長輩可以自己把飯端到餐桌。');
 
 S(3,'已經買了無輪的？<em>換輪管</em>就好',
- `<div class="g g3">
- ${card(`<div style="flex:0 0 240px;min-height:0">${A.walker({wheels:1,brake:1})}</div><h3>前腳換輪、後腳換煞車器</h3><p>一壓下去就<b>卡住不滑</b>，最安全的組合。</p>`,'ok','')}
- ${card(`<div style="flex:0 0 240px;min-height:0">${A.walker({wheels:1})}</div><h3>只換前輪也可以</h3><p>後腳保留<b>橡膠腳墊</b>當阻力。沒有煞車器沒關係，有會更安全。</p>`,'','')}
- ${card(`<div style="flex:0 0 240px;min-height:0">${A.walker({wheels:1,big:1})}</div><h3>輪子大小有差</h3><p>小輪（約 3 吋）適合室內平地；<b>大輪（約 5 吋）過門檻、走戶外比較順</b>。</p>`,'','')}</div>`,
+ `${card(im('a21'),'pc nofit','flex:0 0 580px')}
+ <div class="col tight">
+ ${card(`<h3>前腳換輪、後腳換煞車器</h3><p>後腳一壓下去就<b>卡住不滑</b>，最安全的組合。</p>`,'ok','')}
+ ${card(`<h3>只換前輪也可以</h3><p>後腳保留<b>橡膠腳墊</b>當阻力。沒有煞車器沒關係，有會更安全。</p>`,'','')}
+ ${card(`<h3>輪子大小有差</h3><p>小輪（約 3 吋）適合室內平地；<b>大輪（約 5 吋）過門檻、走戶外比較順</b>。</p>`,'','')}</div>`,
  '不用重買。大多數助行器的腳管可以拔下來換成輪管，一組幾百元。換完之後高度會變，記得重新量一次手腕橫紋。固定輪直線穩，活動輪好轉彎但比較飄。',
  {src:'換完輪管後高度會改變，要重新調整到手腕橫紋。輪管規格（管徑）要與助行器相符，建議請輔具中心或廠商協助。'});
-
-S(3,'看影片：助行器加輪子',
- `${yt('tnkiRJ0RhnA','助行器換輪管：年長者行走的好夥伴','瞭輔具（新北市輔具資源中心）')}${yt('YAMwwkuIj2M','帶輪還是不帶輪的好？','中化銀髮事業')}`,
- '左邊是新北市輔具資源中心示範換輪管；右邊比較帶輪與不帶輪。');
 
 /* ================= 04 ================= */
 HOOK(4,'四個輪子，<br>最好推，也最會跑。','助步車適合「還走得不錯」的長輩。',A.rollator(),'第四章開場。助步車看起來最高級，很多家屬直接買給最不穩的長輩，其實剛好相反。');
@@ -263,36 +270,33 @@ S(4,'四輪助步車，<em>身體能力要比較好</em>',
  {src:'PubMed：'+doi('van Riel 等, Inj Prev 2014','10.1136/injuryprev-2012-040593')+'｜'+doi('Lindemann 等, Aging Clin Exp Res 2016','10.1007/s40520-015-0410-8')});
 
 S(4,'可以坐，但<em>不能坐著被推</em>',
- `<div class="col">${card(`<h3>坐下休息四步驟</h3>${steps(['找<b>平地</b>，最好車子後面靠牆','兩邊煞車<b>往下壓到鎖定</b>','轉身，<b>小腿碰到座椅</b>','雙手扶握把，慢慢坐下'])}`,'ok','')}</div>
- <div class="col">${card(`<h3>為什麼不能坐著被推</h3>${ul(['<b>沒有腳踏板</b>：腳拖在地上，容易被捲到車底','<b>骨架輕、輪子小</b>：載重推行容易變形、卡住翻倒','<b>重心高又靠後</b>：過個小坎就往後翻'])}`,'no','')}</div>`,
+ `<div class="col">${card(`<span class="tag t pl">可以：鎖煞車、靠牆坐</span>${im('a07')}`,'pc nofit','flex:1')}
+ ${card(steps(['找<b>平地</b>，車子後面靠牆','兩邊煞車<b>壓到鎖定</b>','轉身，<b>小腿碰到座椅</b>再慢慢坐']),'ok','flex:0 0 230px')}</div>
+ <div class="col">${card(`<span class="tag r pl">不行：坐著被推</span>${im('a08')}`,'pc nofit','flex:1')}
+ ${card(ul(['<b>沒有腳踏板</b>：腳拖地，容易被捲到車底','<b>骨架輕、輪子小</b>：載人推行容易卡住翻倒','<b>重心高</b>：過個小坎就翻']),'no','flex:0 0 250px')}</div>`,
  '座椅是給你休息的，不是輪椅。坐之前一定要鎖煞車，很多意外是車子沒鎖、一坐車就滑走。坐著被推更危險：沒有腳踏板，腳會被拖進去。');
 
 S(4,'上下坡怎麼<em>控制速度</em>？',
- `<div class="g g3">
- ${card(`<span class="tag r">基本</span><h3>手煞車點放</h3><p>下坡時像騎腳踏車，<b>輕握煞車</b>慢慢放；身體靠近車子，不要被車拖著走。</p>`,'','')}
- ${card(`<span class="tag r">阻力調整</span><div style="flex:0 0 190px;min-height:0">${A.rollator({drag:1})}</div><h3>抑速煞車</h3><p>在後輪加上<b>固定阻力</b>，車子變「重」，推才會走，適合容易往前衝的人。</p>`,'','')}
- ${card(`<span class="tag r">自動</span><h3>自動抑速・電動輔助</h3><p>速度一快<b>自動加阻力</b>；電動款<b>上坡助力、下坡自動煞車</b>，放手就停。</p>`,'','')}</div>`,
+ `${card(im('a13'),'pc nofit','flex:0 0 540px')}
+ <div class="col tight">
+ ${card(`<h3><span class="tag r" style="font-size:.6em;vertical-align:.25em;margin-right:.4em">基本</span>手煞車點放</h3><p>下坡像騎腳踏車，<b>輕握煞車</b>慢慢放；身體靠近車子，不要被車拖著走。</p>`,'','')}
+ ${card(`<h3><span class="tag r" style="font-size:.6em;vertical-align:.25em;margin-right:.4em">阻力</span>抑速煞車</h3><p>在後輪加上<b>固定阻力</b>，車子變「重」，推才會走，適合容易往前衝的人。</p>`,'','')}
+ ${card(`<h3><span class="tag r" style="font-size:.6em;vertical-align:.25em;margin-right:.4em">自動</span>自動抑速・電動輔助</h3><p>速度一快<b>自動加阻力</b>；電動款<b>上坡助力、下坡自動煞車</b>，放手就停。</p>`,'','')}</div>`,
  '住在坡道多的地方，選助步車要特別看這個功能。抑速煞車是日本很常見的設計，讓輪子有固定阻力。更進階的是自動抑速或電動輔助，下坡會自己煞車。',
  {src:'各品牌名稱不同（抑速煞車、阻力調整、slow-down brake）。選購時請實際在坡道上試推。'});
-
-S(4,'看影片：助步車與抑速煞車',
- `${yt('fSLE26ar00w','帶輪型助步車正確使用方式','臺東縣輔具資源中心')}${yt('umf5TaiivzU','抑速煞車助步車 Conpal 介紹（日文）','Nabtesco 福祉事業推進部')}`,
- '左邊是臺東縣輔具資源中心的使用方式；右邊是日本自動抑速煞車的產品介紹，可以看下坡時的差別。');
 
 /* ================= 05 ================= */
 HOOK(5,'站起來的時候，<br>手該撐哪裡？','撐太高，身體反而起不來。',A.walker({R:1}),'第五章開場。先請觀眾想：你從椅子上站起來，手會放哪裡？是往上拉，還是往下撐？');
 
 S(5,'正確的站起來：<em>鼻子要超過腳尖</em>',
- `<div class="g g2">
- ${card(`<span class="tag r">撐一般助行器的高握把</span><div class="pic" style="min-height:440px">${figSTS(false)}</div><p>手舉太高、身體往後，<b>用拉的</b>，助行器還會被拉翻。</p>`,'no','padding:20px 26px')}
- ${card(`<span class="tag t">撐低的握把</span><div class="pic" style="min-height:440px">${figSTS(true)}</div><p>屁股往前坐、腳往後收、<b>身體前傾</b>，再往下撐起來。</p>`,'ok','padding:20px 26px')}</div>`,
+ `${card(duo('a06','錯誤：往上拉','正確：往下撐','r','t'),'pc nofit','flex:0 0 860px')}
+ <div class="col">${card('<h3>拉著助行器的高握把</h3><p>手舉太高、身體往後，<b>用拉的</b>，助行器還會被拉翻。</p>','no')}${card('<h3>往下撐、身體前傾</h3><p>屁股往前坐、腳往後收、<b>鼻子超過腳尖</b>，再撐起來。</p>','ok')}</div>`,
  '人要站起來，重心要先從屁股移到腳上，所以頭要往前、鼻子超過腳尖。一般助行器的握把在腰的高度，坐著去抓等於手舉高，身體被擋住沒辦法前傾，只好用拉的。');
 
 S(5,'R 型助行器：<em>兩段握把</em>',
- `<div class="card" style="flex:0 0 400px;padding:14px">${A.walker({R:1})}</div>
+ `${card(im('a24'),'pc nofit','flex:0 0 680px')}
  <div class="col">${card(`<h3>坐到站</h3>${steps(['雙手撐<b>低握把</b>，身體前傾','站起來、站穩','一手一手換到<b>高握把</b>再走'])}`,'ok','')}
- ${card(`<h3>站到坐</h3><p>退到<b>小腿碰到椅子</b>，手換回低握把，慢慢坐下，不要用跌的。</p>`,'tint','flex:.55;')}</div>
- <div class="col" style="flex:.8">${yt('tDnmAIt6gpI','R 型與傳統助行器比較與教學','PT中的PT 楊明勤物理治療師')}</div>`,
+ ${card(`<h3>站到坐</h3><p>退到<b>小腿碰到椅子</b>，手換回低握把，慢慢坐下，不要用跌的。</p>`,'tint','flex:.55;')}</div>`,
  'R 型助行器在側邊多了一段比較低的握把，高度接近椅子扶手。坐著的時候撐低的，站穩了再換高的。它一樣屬於長照給付的助行器項目。',
  {src:'沒有 R 型助行器時：雙手撐椅子扶手或床面站起來，站穩後再扶助行器，不要拉著助行器起身。'});
 
@@ -300,7 +304,7 @@ S(5,'R 型助行器：<em>兩段握把</em>',
 HOOK(6,'雨傘，<br>可以當拐杖嗎？','一般雨傘不行。專用的「拐杖傘」要看四個條件。',A.umbrella(),'第六章開場。很多長輩不想拿拐杖，出門就帶一把長傘撐著走。先講為什麼一般雨傘不行。');
 
 S(6,'一般雨傘<em>不能</em>當拐杖',
- `<div class="card" style="flex:0 0 330px;padding:14px">${A.umbrella(true)}</div>
+ `${card(im('a25'),'pc nofit','flex:0 0 560px')}
  <div class="g g2 r2">${[
   ['傘尖會滑','金屬或塑膠尖頭，<b>磁磚、濕地一撐就滑</b>'],
   ['高度不能調','太長太短都只能將就'],
@@ -310,34 +314,34 @@ S(6,'一般雨傘<em>不能</em>當拐杖',
  '一般雨傘的設計是擋雨，不是承重。最諷刺的是：下雨天地最滑、最需要拐杖的時候，傘一打開，拐杖就沒了。');
 
 S(6,'好的<em>拐杖傘</em>，要有四個條件',
- `<div class="card" style="flex:0 0 300px;padding:14px">${A.umbrella()}</div>
+ `${card(im('a10'),'pc nofit','flex:0 0 560px')}
  <div class="g g2 r2">${[
   ['高度可以調','握把一樣對齊<b>手腕橫紋</b>'],
   ['底部是橡膠止滑頭','和拐杖一樣的<b>腳墊</b>，磨平可以換'],
   ['傘和杖可以分開','下雨時<b>一手拄拐杖、一手撐傘</b>，行動不受影響'],
   ['握把是承重握把','有標示<b>耐重</b>，握把是拐杖握把，不是傘勾']
  ].map(([h,p],i)=>card(`<span class="tag">${i+1}</span><h3>${h}</h3><p>${p}</p>`)).join('')}</div>`,
- '第三點最重要：傘和杖要能分開。裡面抽出來是一支真的拐杖，外面是傘。這樣下雨也有拐杖可以用。買之前看有沒有耐重標示。',
+ '第三點最重要：傘和杖要能分開。裡面抽出來是一支真的拐杖，外面是傘。這樣下雨也有拐杖可以用，就像圖上這樣一手拐杖一手傘。買之前看有沒有耐重標示。',
  {src:'延伸閱讀：物理治療師楊忠一《行動輔具怎麼選怎麼用》也提醒，雨傘加拐杖頭強度不足，建議選可抽出拐杖的專業拐杖傘。'});
 
 S(6,'挑拐杖，看<em>這五點</em>',
- `<div class="col" style="flex:1.2">${card(steps(['<b>高度</b>：可調，握把對齊手腕橫紋','<b>握把</b>：握起來整個手掌貼合；長端朝後','<b>腳墊</b>：橡膠、紋路清楚，磨平就換','<b>重量與鎖扣</b>：拿得動，調整孔的彈扣要卡緊','<b>試走</b>：買之前實際走幾步、轉個身']),'','')}</div>
- <div class="col" style="flex:.8">${yt('EJGQAf6fd14','步行輔具（一）如何挑選拐杖','亞東醫院復健科 femh-rehab')}</div>`,
- '拐杖是最便宜的輔具，但也是最常買錯的。最容易忽略的是腳墊，磨平了就像輪胎沒胎紋。右邊是亞東醫院物理治療師的挑選教學。');
+ `<div class="col" style="flex:1.15">${card(steps(['<b>高度</b>：可調，握把對齊手腕橫紋','<b>握把</b>：握起來整個手掌貼合；長端朝後','<b>腳墊</b>：橡膠、紋路清楚，<b>磨平就換</b>','<b>材質與鎖扣</b>：拿得動最重要，彈扣要卡緊不鬆動','<b>試走</b>：買之前實際走幾步、轉個身']),'','')}</div>
+ <div class="col" style="flex:.85">${card(`<span class="tag t pl">新的</span><span class="tag r pr">磨平了</span>${im('a26')}`,'pc nofit','')}
+ ${card('<p>腳墊是<b>消耗品</b>，就像輪胎的胎紋。一組幾十元，輔具行就能換。</p>','tint','flex:0 0 150px')}</div>`,
+ '拐杖是最便宜的輔具，但也是最常買錯的。最容易忽略的是腳墊，磨平了就像輪胎沒胎紋，回家可以把拐杖翻過來看一下。');
 
 /* ================= 07 ================= */
 HOOK(7,'走累了，可以<br>坐上去讓人推嗎？','新型「助步車輪椅」可以；一般助步車、一般輪椅，各有各的危險。',A.hybrid(),'第七章開場。長輩外出最常見的狀況：走一段就累了。家屬的做法有兩種，坐上助步車被推，或是乾脆推輪椅當助步車。兩種都有問題。');
 
 S(7,'助步車輪椅：<em>把兩種優點合在一起</em>',
- `<div class="card" style="flex:0 0 400px;padding:14px">${A.hybrid()}</div>
+ `${card(im('a14'),'pc nofit','flex:0 0 700px')}
  <div class="col">${card(`<h3>比一般助步車多了什麼</h3>${ul(['<b>腳踏板</b>：坐著被推時腳有地方放','<b>強化骨架</b>與較大的輪子，能承受載人推行','<b>靠背與推把</b>：照顧者從後面推，有煞車'])}`,'ok','')}
- ${card('<p>想走就自己推著走，累了就坐下讓家人推。注意：比較重，<b>切換模式時一定先鎖煞車</b>，買之前確認耐重。</p>','tint','flex:.6;')}</div>
- <div class="col" style="flex:.8">${yt('yZ1UIZ3XXhU','二合一輪椅助行車 變身示範','文化村 Culture Homes')}</div>`,
+ ${card('<p>想走就自己推著走，累了就坐下讓家人推。注意：比較重，<b>切換模式時一定先鎖煞車</b>，買之前確認耐重與是否符合補助品項。</p>','tint','flex:.6;')}</div>`,
  '一般助步車不能載人推，原因前面講過：沒腳踏板、骨架輕。新型的助步車輪椅把這些補上。對走一段要休息一段的長輩很實用，可以延長外出的距離，也保留自己走的機會。');
 
 S(7,'把一般輪椅<em>當助步車推</em>，危險在哪',
- `<div class="card" style="flex:0 0 560px;padding:14px">${figTip()}</div>
- <div class="col">${card(ul(['輪椅的<b>推把在後輪後上方</b>，人一壓，後輪變支點','<b>前輪翹起來</b>，整台往後翻，人跟著跌','握把高度不能調，身高不合就彎腰']),'no','flex:1.2;')}
+ `${card(im('a09'),'pc nofit','flex:0 0 700px')}
+ <div class="col">${card(ul(['輪椅的<b>推把在後輪後上方</b>，人一往下壓，後輪變成支點','<b>前輪翹起來</b>，整台往後翻，人跟著跌','握把高度不能調，身高不合就彎腰']),'no','flex:1.2;')}
  ${card('<h3>「前面坐個人或放重物壓住」？</h3><p>推的人本來就不穩，還要多推一個人的重量；重物會滑落、煞車也不順手。<b>反而更危險</b>。</p>','dark','flex:1;')}</div>`,
  '常見畫面：阿公推著空輪椅在走。輪椅設計是人坐在上面重心才對，空車時往下壓推把，前輪會翹。有人說那就讓阿嬤坐在前面壓著，那等於不穩的人在推另一個人，更危險。請選對的輔具。');
 
@@ -353,17 +357,18 @@ S(8,'一張圖<em>選輔具</em>',
  '把今天的內容濃縮成一張圖。由左到右是需要的支撐越來越多。腳不能踩地、需要大量承重的，用無輪助行器。這只是方向，實際還是要評估。',
  {menu:'08　總整理',src:'腳不能承重或會往前衝：選無輪助行器。坐到站困難：選 R 型。以上為大方向，仍需專業評估。'});
 
-S(8,'長照 2.0 <em>輔具補助</em>',
- `<div class="col" style="flex:1.25"><table>
- <tr><th>碼別</th><th>項目</th><th>給付額度</th></tr>
- <tr><td><b>EB01</b></td><td>單支拐杖（不鏽鋼）</td><td>1,000 元</td></tr>
- <tr><td><b>EB02</b></td><td>單支拐杖（鋁製）</td><td>500 元</td></tr>
- <tr><td><b>EB03</b></td><td>助行器</td><td>800 元</td></tr>
- <tr><td><b>EB04</b></td><td>帶輪型助步車（助行椅）</td><td>3,000 元（可租賃）</td></tr></table></div>
- <div class="col" style="flex:.75">${card(steps(['打 <b>1966</b> 申請長照','照管專員到家評估','<b>先核定、再購買</b>']),'ok','')}
+S(8,'長照 <em>輔具補助</em>',
+ `<div class="col" style="flex:1.3"><table>
+ <tr><th>碼別</th><th>項目</th><th>給付上限</th><th>年限</th></tr>
+ <tr><td><b>EB01</b></td><td>單支拐杖（不鏽鋼）</td><td>1,000 元</td><td>5 年</td></tr>
+ <tr><td><b>EB02</b></td><td>單支拐杖（鋁製）</td><td>500 元</td><td>3 年</td></tr>
+ <tr><td><b>EB03</b></td><td>助行器（含 R 型）</td><td>800 元</td><td>3 年</td></tr>
+ <tr><td><b>EB04</b></td><td>帶輪型助步車（可租賃）</td><td>3,000 元</td><td>3 年</td></tr></table>
+ ${card('<p><b>115 年 7 月起額度分兩組、擇一申請：</b>第一組 3 年 4 萬元（全部品項）；第二組 3 年 6 萬元（智慧科技輔具租賃，加上拐杖、助行器）。<b>助步車只在第一組</b>。</p>','tint','flex:1;padding:14px 26px')}</div>
+ <div class="col" style="flex:.7">${card(steps(['打 <b>1966</b> 申請長照','照管專員到家評估','<b>先核定、再購買</b>']),'ok','')}
  ${card('<p>不確定買哪一種？各縣市<b>輔具資源中心</b>可以免費諮詢、試用，很多還有二手輔具。</p>','tint','flex:.6;')}</div>`,
- '最後提醒補助。重點是先申請、核定之後再買，先買再申請不會過。拐杖雙側使用可以加倍。不確定的話找輔具中心，可以試用。',
- {src:'額度為長照輔具給付上限，依身分別有部分負擔；品項與金額以衛福部最新公告為準。更多品項：mattsue1003.github.io/long-term-care-assistive-devices-database'});
+ '最後提醒補助。重點是先申請、核定之後再買，先買再申請不會過。115 年 7 月開始額度分成兩組，選了三年內不能換，助步車只有第一組有，申請前先問清楚。不確定的話找輔具中心，可以試用。',
+ {src:'額度為給付上限，依身分別有部分負擔；組別、品項、金額與年限以衛福部最新公告為準（115.7.22 問答集）。更多品項：mattsue1003.github.io/long-term-care-assistive-devices-database'});
 
 S(8,'今天的<em>七個重點</em>',
  `<div class="g g4 r2">${[
@@ -379,8 +384,11 @@ S(8,'今天的<em>七個重點</em>',
  '七句話帶過。結尾呼籲：輔具選對了是幫手，選錯了是絆腳石，買之前先問專業人員。');
 
 S(8,'參考資料',
- `<div class="card nofit" style="flex:1;font-size:21px;line-height:1.45;cursor:default;display:grid;grid-template-columns:1fr 1fr;gap:6px 44px;align-content:space-evenly">${[
+ `<div class="card nofit" style="flex:1;font-size:19px;line-height:1.36;cursor:default;display:grid;grid-template-columns:1fr 1fr;gap:4px 44px;align-content:space-evenly">${[
   ['Bradley SM, Hernandez CR. Geriatric assistive devices. Am Fam Physician 2011.',null,'PMID 21842786'],
+  ['Ajemian S 等. Cane-assisted gait biomechanics and electromyography after total hip arthroplasty. Arch Phys Med Rehabil 2004.','10.1016/j.apmr.2004.04.037'],
+  ['Reeves ND 等. Influence of light handrail use on the biomechanics of stair negotiation in old age. Gait Posture 2008.','10.1016/j.gaitpost.2008.01.014'],
+  ['Hamel KA, Cavanagh PR. Stair performance in people aged 75 and older. J Am Geriatr Soc 2004.','10.1111/j.1532-5415.2004.52162.x'],
   ['Thies SB 等. Are older people putting themselves at risk when using their walking frames? BMC Geriatr 2020.','10.1186/s12877-020-1450-2'],
   ['Thies SB 等. Evaluation of a novel biomechanics-informed walking frame. BMC Geriatr 2023.','10.1186/s12877-023-04443-7'],
   ['Thies SB 等. Effects of walking frame height and width on walking stability. Gait Posture 2020.','10.1016/j.gaitpost.2020.09.017'],
@@ -391,9 +399,10 @@ S(8,'參考資料',
   ['van Riel KMM 等. Four-wheeled walker related injuries in older adults in the Netherlands. Inj Prev 2014.','10.1136/injuryprev-2012-040593'],
   ['Lindemann U 等. Problems of older persons using a wheeled walker. Aging Clin Exp Res 2016.','10.1007/s40520-015-0410-8'],
   ['Golembiewski C 等. Effects of a positional feedback device on rollator walker use. Assist Technol 2021.','10.1080/10400435.2019.1637380'],
-  ['Stevens JA 等. Fall injuries associated with walkers and canes in older adults. J Am Geriatr Soc 2009.','10.1111/j.1532-5415.2009.02365.x']
+  ['Stevens JA 等. Fall injuries associated with walkers and canes in older adults. J Am Geriatr Soc 2009.','10.1111/j.1532-5415.2009.02365.x'],
+  ['衛生福利部. 長期照顧服務申請及給付辦法：115 年 7 月 1 日起輔具及居家無障礙環境改善服務規定問答集（115.7.22 版）.',null,'mohw.gov.tw']
  ].map(([t,d,x])=>`<div>${t}　${d?`<a href="https://doi.org/${d}" target="_blank" rel="noopener" style="color:var(--c)">doi.org/${d}</a>`:x}</div>`).join('')}
- <div class="small" style="grid-column:1/3;font-size:20px">文獻資料取自 PubMed。影片版權屬各原頻道，本簡報以連結與內嵌方式引用。輔具示意圖為自行繪製。</div></div>`,
+ <div class="small" style="grid-column:1/3;font-size:19px">文獻資料取自 PubMed。講解插圖以 AI（ChatGPT）生成後人工檢查，僅為示意，實際輔具外型依產品而異；輔具小圖示為自行繪製。</div></div>`,
  '不用念。錄影時可以停一秒帶過，說「研究出處都放在這一頁」。');
 
 SLIDES.push({c:CH[0].c,cls:'cover',menu:'結尾',note:'結尾：謝謝收看。如果家裡長輩正在用輔具，回去看一下握把高度、腳墊有沒有磨平。有問題歡迎留言。',

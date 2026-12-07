@@ -67,15 +67,12 @@ svg.art{width:100%;height:100%;display:block;min-height:0}
 .lineup span{font-size:28px;font-weight:700;margin-top:6px;white-space:nowrap}
 .sign{display:flex;justify-content:space-between;align-items:flex-end;font-size:28px;font-weight:700;margin-top:18px}
 .sign small{font-size:22px;color:var(--mute);font-weight:500}
-/* 影片 */
-.yt{position:relative;background:#111;border-radius:6px;overflow:hidden;flex:1;min-height:0;cursor:pointer;border:1.5px solid var(--ink);display:flex}
-.yt img{width:100%;height:100%;object-fit:cover;opacity:.86}
-.yt iframe{width:100%;height:100%;border:0}
-.yt .pl{position:absolute;left:50%;top:46%;width:110px;height:110px;margin:-55px;border-radius:50%;background:rgba(255,253,247,.95);display:flex;align-items:center;justify-content:center}
-.yt .pl:after{content:"";border-left:38px solid var(--rose);border-top:24px solid transparent;border-bottom:24px solid transparent;margin-left:10px}
-.yt .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:25px;font-weight:700;line-height:1.35}
-.yt .cap small{display:block;font-size:20px;font-weight:400;opacity:.85}
-.ytw{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;min-width:0}
+/* 插圖 */
+.pc{padding:10px;position:relative;font-size:34px}
+.col.tight{gap:18px}.col.tight>.card{padding:16px 28px}
+.ph{position:relative;flex:1;min-height:0;min-width:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pc .pl,.pc .pr{position:absolute;top:18px;z-index:2}.pc .pl{left:20px}.pc .pr{left:calc(50% + 14px)}
 .ytw a{font-size:20px;color:var(--mute)}
 /* 表格 */
 table{border-collapse:collapse;width:100%;font-size:29px;background:var(--card);flex:1}
@@ -130,7 +127,6 @@ const slides=[...box.children];let cur=0;
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;}
 addEventListener('resize',fit);fit();
 function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');
-  slides[cur].querySelectorAll('.yt iframe').forEach(f=>{const y=f.parentNode;y.dataset.on='';mkyt(y)});
   cur=i;slides[cur].classList.add('on');zoom.classList.remove('on');
   document.getElementById('pg').textContent=(cur+1)+' / '+slides.length;
   document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';document.getElementById('bar').style.background=SLIDES[cur].c;
@@ -147,12 +143,7 @@ function fitSlide(sl,force){ if(sl.dataset.fit&&!force)return; sl.dataset.fit=1;
 if(document.fonts){document.fonts.ready.then(()=>fitSlide(slides[cur],1));document.fonts.addEventListener('loadingdone',()=>{slides.forEach(s=>delete s.dataset.fit);fitSlide(slides[cur],1)});}
 {const pre=document.createElement('div');pre.style.cssText='position:absolute;left:0;top:0;width:10px;height:10px;overflow:hidden;opacity:0;pointer-events:none';const t=box.textContent;
  pre.innerHTML='<span style="font-weight:400"></span><span style="font-weight:700"></span><span style="font-weight:500"></span><span style="font-family:\'LXGW WenKai TC\';font-weight:700"></span>';[...pre.children].forEach(s=>s.textContent=t);document.body.appendChild(pre);}
-const CAN_EMBED=/^(localhost|127\.0\.0\.1)$|\.github\.io$/.test(location.hostname);
-function mkyt(y){y.innerHTML=`<img src="thumbs/${y.dataset.id}.jpg" alt=""><div class="pl"></div><div class="cap">${y.dataset.t}<small>${y.dataset.ch}　${CAN_EMBED?'點一下播放':'點一下到 YouTube 觀看'}</small></div>`;}
-document.querySelectorAll('.yt').forEach(mkyt);
 document.addEventListener('click',e=>{
-  const y=e.target.closest('.yt');
-  if(y){ if(!CAN_EMBED){const a=y.parentNode.querySelector('a');if(a)a.click();return;} if(!y.dataset.on){y.dataset.on=1;y.innerHTML=`<iframe allow="autoplay;encrypted-media;fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/${y.dataset.id}?autoplay=1&rel=0${y.dataset.s?'&start='+y.dataset.s:''}"></iframe>`;} return; }
   if(e.target.closest('#zoom')){zoom.classList.remove('on');return;}
   const sg=e.target.closest('[data-set]');
   if(sg){const [k,v]=sg.dataset.set.split('=');const sl=sg.closest('.slide');sl.dataset[k]=v;
